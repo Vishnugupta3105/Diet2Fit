@@ -168,7 +168,9 @@
   <!-- Pricing Cards -->
   <section style="padding: 0 0 var(--space-3xl);">
     <div class="container">
-      
+      <!-- Dynamic India-Only Active Offer Mount -->
+      <div id="dynamicPricingOfferSection" style="display:none; margin-bottom: var(--space-3xl);"></div>
+
       <!-- International Indicator (Shown only when outside India) -->
       <div id="pricingIntlHeader" style="display: none; text-align: center; margin-bottom: var(--space-xl);">
         <span class="badge badge-primary" style="font-size: 0.85rem; padding: 8px 18px; font-weight: 600; border-radius: var(--radius-full);">
@@ -648,11 +650,25 @@
       setTimeout(() => choosePlan(parseInt(savedPlanId)), 500);
     }
 
+    function renderPricingDynamicOffer() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const forceUSD = urlParams.get('currency')?.toUpperCase() === 'USD' ||
+                       urlParams.get('plan')?.toLowerCase().includes('nri') ||
+                       document.referrer.includes('nri');
+      BeyondKilos.loadAndRenderDynamicOffer({
+        cardContainerId: 'dynamicPricingOfferSection',
+        forceHide: forceUSD || BeyondKilos.isInternational(),
+        onClaim: (offer) => choosePlan(offer.plan_id, offer.code)
+      });
+    }
+
     applyGeoPricing();
     loadPlans();
+    renderPricingDynamicOffer();
     BeyondKilos.detectCountry().then(() => {
       applyGeoPricing();
       loadPlans();
+      renderPricingDynamicOffer();
     });
   </script>
 </body>

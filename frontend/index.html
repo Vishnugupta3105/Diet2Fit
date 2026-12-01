@@ -308,6 +308,7 @@
         <span></span><span></span><span></span>
       </button>
     </div>
+    <div id="dynamicTopOfferBar" style="display:none;"></div>
   </nav>
 
   <!-- ═══ Hero Section ═══ -->
@@ -700,6 +701,9 @@
           Personalized nutrition plans with ongoing support from Dt. Disha. Every plan includes lab report interpretation — because clinical care isn't a paywalled feature.
         </p>
       </div>
+
+      <!-- Dynamic India-Only Active Offer Mount -->
+      <div id="dynamicHomeOfferCard" style="display:none; margin-bottom: var(--space-2xl);"></div>
 
       <!-- International Region / Currency Indicator -->
       <div id="homeIntlIndicator" style="display:none; text-align:center; margin-bottom:var(--space-xl);">
@@ -1206,9 +1210,19 @@
       }
     })();
 
+    function renderHomeDynamicOffer() {
+      BeyondKilos.loadAndRenderDynamicOffer({
+        topBarId: 'dynamicTopOfferBar',
+        cardContainerId: 'dynamicHomeOfferCard',
+        onClaim: (offer) => choosePlan(offer.plan_id, offer.code)
+      });
+    }
+
     loadPlans();
+    renderHomeDynamicOffer();
     BeyondKilos.detectCountry().then(() => {
       loadPlans();
+      renderHomeDynamicOffer();
     });
   </script>
 </body>

@@ -151,6 +151,7 @@ const initializeDB = async () => {
         total_slots INTEGER DEFAULT 20,
         banner_text TEXT,
         cta_text TEXT DEFAULT 'Claim Diwali Offer — ₹799',
+        image_url TEXT,
         features JSONB NOT NULL DEFAULT '[]',
         is_active BOOLEAN DEFAULT TRUE,
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -172,6 +173,7 @@ const initializeDB = async () => {
     try { await pool.query('ALTER TABLE appointments ADD COLUMN IF NOT EXISTS is_followup BOOLEAN DEFAULT FALSE'); } catch(e) {}
     try { await pool.query('ALTER TABLE subscription_plans ADD COLUMN IF NOT EXISTS price_monthly_usd INTEGER'); } catch(e) {}
     try { await pool.query('ALTER TABLE subscription_plans ADD COLUMN IF NOT EXISTS display_price_usd TEXT'); } catch(e) {}
+    try { await pool.query('ALTER TABLE offers ADD COLUMN IF NOT EXISTS image_url TEXT'); } catch(e) {}
 
     // Backfill & sync USD prices for existing plans in production
     try {

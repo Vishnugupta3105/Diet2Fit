@@ -307,6 +307,133 @@ if (typeof window !== 'undefined') {
   }
 }
 
+// ── Dynamic India-Only Offer Renderer ───────────────────────
+async function loadAndRenderDynamicOffer(options = {}) {
+  const { topBarId, cardContainerId, onClaim, forceHide = false } = options;
+  const topBarEl = topBarId ? document.getElementById(topBarId) : null;
+  const cardEl = cardContainerId ? document.getElementById(cardContainerId) : null;
+
+  if (forceHide || isInternational()) {
+    if (topBarEl) { topBarEl.style.display = 'none'; topBarEl.innerHTML = ''; }
+    if (cardEl) { cardEl.style.display = 'none'; cardEl.innerHTML = ''; }
+    return;
+  }
+
+  try {
+    const data = await apiRequest('/api/offers/active');
+    if (!data || !data.active || !data.offer) {
+      if (topBarEl) { topBarEl.style.display = 'none'; topBarEl.innerHTML = ''; }
+      if (cardEl) { cardEl.style.display = 'none'; cardEl.innerHTML = ''; }
+      return;
+    }
+
+    // Re-check in case country resolved while request was in flight
+    if (forceHide || isInternational()) {
+      if (topBarEl) { topBarEl.style.display = 'none'; topBarEl.innerHTML = ''; }
+      if (cardEl) { cardEl.style.display = 'none'; cardEl.innerHTML = ''; }
+      return;
+    }
+
+    const offer = data.offer;
+    window.__activeDynamicOffer = offer;
+
+    if (topBarEl) {
+      const bannerTxt = offer.banner_text || `${offer.title} is Live! ${offer.display_price} (Worth ${offer.display_original_price})`;
+      topBarEl.style.display = 'block';
+      topBarEl.innerHTML = `
+        <div class="diwali-strip-banner" style="cursor:pointer;" onclick="document.getElementById('${cardContainerId}')?.scrollIntoView({ behavior: 'smooth', block: 'center' })">
+          <div class="diwali-marquee-track">
+            <div class="diwali-marquee-content">
+              <div class="diwali-marquee-item">
+                <span class="diwali-marquee-pill">${offer.badge || 'SPECIAL OFFER'}</span>
+                <strong class="diwali-marquee-headline">${bannerTxt}</strong>
+                <span class="diwali-marquee-btn">${offer.cta_text || 'Claim Offer →'}</span>
+              </div>
+              <span class="diwali-marquee-sep">✦</span>
+            </div>
+            <div class="diwali-marquee-content" aria-hidden="true">
+              <div class="diwali-marquee-item">
+                <span class="diwali-marquee-pill">${offer.badge || 'SPECIAL OFFER'}</span>
+                <strong class="diwali-marquee-headline">${bannerTxt}</strong>
+                <span class="diwali-marquee-btn">${offer.cta_text || 'Claim Offer →'}</span>
+              </div>
+              <span class="diwali-marquee-sep">✦</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    if (cardEl) {
+      const feats = Array.isArray(offer.features) ? offer.features : [];
+      const featuresHTML = feats.map(f => `
+        <div style="background:rgba(255,255,255,0.75); padding:10px 14px; border-radius:12px; border:1px solid rgba(212,168,83,0.3);">
+          <div style="font-weight:700; color:#064e3b; font-size:0.92rem; display:flex; align-items:center; gap:8px;">
+            <span style="color:#b48535; font-size:15px;">✦</span> ${f.title || f}
+          </div>
+          ${f.desc ? `<div class="text-caption" style="margin-top:2px;">${f.desc}</div>` : ''}
+        </div>
+      `).join('');
+
+      const posterHTML = offer.image_url ? `
+        <div style="border-radius:14px; overflow:hidden; border:1px solid rgba(212,168,83,0.35); box-shadow:0 8px 24px rgba(0,0,0,0.08); max-width:260px; margin:0 auto;">
+          <img src="${offer.image_url}" alt="${offer.title}" style="width:100%; height:auto; display:block; object-fit:cover;" />
+        </div>
+      ` : '';
+
+      cardEl.style.display = 'block';
+      cardEl.innerHTML = `
+        <div class="diwali-featured-card">
+          <div class="diwali-featured-grid" style="display:grid; grid-template-columns: 1fr auto; gap: 32px; align-items:center;">
+            <div>
+              <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px; flex-wrap:wrap;">
+                <span class="diwali-badge-pill">${offer.badge || 'SPECIAL OFFER'}</span>
+                <span style="font-size:0.78rem; font-weight:700; color:#b48535; letter-spacing:1px; text-transform:uppercase;">${offer.duration_label || '30 Days'}</span>
+              </div>
+              <h3 style="font-family:'Playfair Display',serif; font-size:clamp(1.6rem, 3vw, 2.2rem); font-weight:800; color:#064e3b; line-height:1.2; margin-bottom:8px;">
+                ${offer.title}
+              </h3>
+              <p style="color:var(--text-secondary); font-size:0.98rem; margin-bottom:18px;">
+                ${offer.subtitle || offer.tagline || ''}
+              </p>
+              ${featuresHTML ? `<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px; margin-bottom:18px;">${featuresHTML}</div>` : ''}
+              <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+                <span class="badge" style="background:#fee2e2; color:#991b1b; font-weight:700; border:1px solid #fca5a5;">
+                  🔥 Only ${offer.slots_remaining} slots left
+                </span>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-direction:column; align-items:center; gap:14px; text-align:center;">
+              ${posterHTML}
+              <div class="diwali-price-seal" style="width:130px; height:130px;">
+                <span style="font-size:0.55rem; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:#d4a853;">OFFER PRICE</span>
+                <span style="font-size:1.85rem; font-weight:800; line-height:1; color:#fff;">${offer.display_price}</span>
+                <span style="font-size:0.72rem; color:#a7f3d0; text-decoration:line-through; margin-top:2px;">Worth ${offer.display_original_price}</span>
+              </div>
+              <button id="btnClaimDynamicOffer" class="btn btn-primary btn-md w-full" style="background:#064e3b; border:none; color:#fff; padding:12px 24px; border-radius:var(--radius-full); font-weight:700; cursor:pointer;">
+                ${offer.cta_text || `Claim Offer — ${offer.display_price}`}
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const claimBtn = document.getElementById('btnClaimDynamicOffer');
+      if (claimBtn && typeof onClaim === 'function') {
+        claimBtn.addEventListener('click', () => onClaim(offer));
+      }
+
+      const urlParams = new URLSearchParams(window.location.search);
+      if (urlParams.get('offer')) {
+        setTimeout(() => cardEl.scrollIntoView({ behavior: 'smooth', block: 'center' }), 350);
+      }
+    }
+  } catch (e) {
+    console.log('Dynamic offer check:', e);
+  }
+}
+
 // Make helpers available globally
 window.BeyondKilos = {
   showToast,
@@ -326,6 +453,7 @@ window.BeyondKilos = {
   isInternational,
   getCurrency,
   sanitizeInternationalUI,
+  loadAndRenderDynamicOffer,
 };
 
 // ── GA4 WhatsApp & Consultation CTA Click Tracking ──────────
