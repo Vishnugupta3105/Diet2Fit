@@ -436,12 +436,18 @@
       if (!container) return;
       const isIntl = (window.BeyondKilos && BeyondKilos.isInternational) ? BeyondKilos.isInternational() : false;
 
-      container.innerHTML = plans.map(plan => `
+      const USD_PREV_PRICES = { starter: '$149', signature: '$199', 'complete-care': '$349' };
+      container.innerHTML = plans.map(plan => {
+        const prevUsd = USD_PREV_PRICES[plan.slug] || (plan.name === 'Starter' ? '$149' : plan.name === 'Signature' ? '$199' : '$349');
+        const priceHtml = (isIntl && plan.display_price_usd)
+          ? `<span style="text-decoration:line-through; color:var(--text-muted); font-size:0.65em; font-weight:600; margin-right:6px;">${prevUsd}</span>${plan.display_price_usd}`
+          : plan.display_price;
+        return `
         <div class="pricing-card ${plan.is_popular ? 'pricing-popular' : ''}">
           ${plan.is_popular ? '<div class="pricing-popular-badge">Most Popular</div>' : ''}
           <div class="pricing-plan-name">${plan.name}</div>
           <div class="pricing-price" style="margin: 16px 0;">
-            <span class="pricing-amount">${(isIntl && plan.display_price_usd) ? plan.display_price_usd : plan.display_price}</span>
+            <span class="pricing-amount">${priceHtml}</span>
             <span class="pricing-period">/mo</span>
           </div>
           <div class="pricing-divider"></div>
@@ -454,7 +460,8 @@
             </button>
           </div>
         </div>
-      `).join('');
+      `;
+      }).join('');
     }
 
     // Handle inline Razorpay checkout

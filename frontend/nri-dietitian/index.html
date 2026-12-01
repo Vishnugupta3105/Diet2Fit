@@ -58,8 +58,8 @@
     "url": "https://www.gobeyondkilos.com/nri-dietitian/",
     "offers": {
       "@type": "AggregateOffer",
-      "lowPrice": "149",
-      "highPrice": "349",
+      "lowPrice": "49",
+      "highPrice": "149",
       "priceCurrency": "USD"
     }
   }
@@ -341,7 +341,7 @@
           <div>
             <h3 style="font-size:1.2rem; font-weight:700; margin-bottom:var(--space-xs);">Starter Plan</h3>
             <p style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:var(--space-md);">Ideal for a monthly tune-up and healthy routine reset</p>
-            <div style="font-size:2rem; font-weight:800; color:var(--primary); margin-bottom:var(--space-md);">$149 <span style="font-size:0.85rem; font-weight:500; color:var(--text-secondary);">/ month</span></div>
+            <div style="font-size:2rem; font-weight:800; color:var(--primary); margin-bottom:var(--space-md);"><span style="text-decoration:line-through; color:var(--text-muted); font-size:1.2rem; font-weight:600; margin-right:8px;">$149</span>$49 <span style="font-size:0.85rem; font-weight:500; color:var(--text-secondary);">/ month</span></div>
             <ul style="padding-left:18px; font-size:0.85rem; color:var(--text-secondary); line-height:1.7; margin-bottom:var(--space-lg);">
               <li>2 Video Consultations / month</li>
               <li>Personalized NRI Indian Meal Plan</li>
@@ -358,7 +358,7 @@
           <div>
             <h3 style="font-size:1.2rem; font-weight:700; margin-bottom:var(--space-xs);">Signature Plan</h3>
             <p style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:var(--space-md);">Weekly video check-ins for steady, monitored progress</p>
-            <div style="font-size:2rem; font-weight:800; color:var(--primary); margin-bottom:var(--space-md);">$199 <span style="font-size:0.85rem; font-weight:500; color:var(--text-secondary);">/ month</span></div>
+            <div style="font-size:2rem; font-weight:800; color:var(--primary); margin-bottom:var(--space-md);"><span style="text-decoration:line-through; color:var(--text-muted); font-size:1.2rem; font-weight:600; margin-right:8px;">$199</span>$99 <span style="font-size:0.85rem; font-weight:500; color:var(--text-secondary);">/ month</span></div>
             <ul style="padding-left:18px; font-size:0.85rem; color:var(--text-secondary); line-height:1.7; margin-bottom:var(--space-lg);">
               <li>4 Video Consultations (Weekly check-in)</li>
               <li>4 Bi-weekly Plan Revisions</li>
@@ -374,7 +374,7 @@
           <div>
             <h3 style="font-size:1.2rem; font-weight:700; margin-bottom:var(--space-xs);">Complete Care</h3>
             <p style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:var(--space-md);">Comprehensive care with family meal plan support</p>
-            <div style="font-size:2rem; font-weight:800; color:var(--primary); margin-bottom:var(--space-md);">$349 <span style="font-size:0.85rem; font-weight:500; color:var(--text-secondary);">/ month</span></div>
+            <div style="font-size:2rem; font-weight:800; color:var(--primary); margin-bottom:var(--space-md);"><span style="text-decoration:line-through; color:var(--text-muted); font-size:1.2rem; font-weight:600; margin-right:8px;">$349</span>$149 <span style="font-size:0.85rem; font-weight:500; color:var(--text-secondary);">/ month</span></div>
             <ul style="padding-left:18px; font-size:0.85rem; color:var(--text-secondary); line-height:1.7; margin-bottom:var(--space-lg);">
               <li>Weekly Video Calls + On-Demand Support</li>
               <li>Unlimited Plan Adjustments</li>
@@ -404,9 +404,9 @@
           <thead>
             <tr>
               <th style="min-width:180px;">Feature</th>
-              <th>Starter — $149/mo</th>
-              <th class="popular-col">Signature — $199/mo<br><small>(Most Popular)</small></th>
-              <th>Complete Care — $349/mo</th>
+              <th>Starter — <del style="opacity:0.6;font-weight:500;">$149</del> $49/mo</th>
+              <th class="popular-col">Signature — <del style="opacity:0.6;font-weight:500;">$199</del> $99/mo<br><small>(Most Popular)</small></th>
+              <th>Complete Care — <del style="opacity:0.6;font-weight:500;">$349</del> $149/mo</th>
             </tr>
           </thead>
           <tbody>
@@ -699,7 +699,7 @@
                 if (typeof gtag === 'function') {
                   gtag('event', 'purchase', {
                     transaction_id: response.razorpay_payment_id,
-                    value: orderData.amount ? (orderData.amount / 100) : 199,
+                    value: orderData.amount ? (orderData.amount / 100) : 99,
                     currency: orderData.currency || 'USD',
                     items: [{ item_name: orderData.plan_name || 'NRI Nutrition Plan' }]
                   });

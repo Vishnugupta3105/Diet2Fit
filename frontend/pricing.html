@@ -435,9 +435,9 @@
       if (!thStarter || !thSignature || !thComplete) return;
 
       if (curr === 'USD') {
-        thStarter.textContent = 'Starter — $149/mo';
-        thSignature.innerHTML = 'Signature — $199/mo<br><small>(Most Popular)</small>';
-        thComplete.textContent = 'Complete Care — $349/mo';
+        thStarter.innerHTML = 'Starter — <del style="opacity:0.6;font-weight:500;">$149</del> $49/mo';
+        thSignature.innerHTML = 'Signature — <del style="opacity:0.6;font-weight:500;">$199</del> $99/mo<br><small>(Most Popular)</small>';
+        thComplete.innerHTML = 'Complete Care — <del style="opacity:0.6;font-weight:500;">$349</del> $149/mo';
       } else {
         thStarter.textContent = 'Starter — ₹1,499/mo';
         thSignature.innerHTML = 'Signature — ₹1,999/mo<br><small>(Most Popular)</small>';
@@ -480,15 +480,21 @@
 
     function renderPricingCards(plans) {
       const container = document.getElementById('pricingCards');
+      const USD_PREV_PRICES = { starter: '$149', signature: '$199', 'complete-care': '$349' };
       container.innerHTML = plans.map(plan => {
-        const displayPrice = activeCurrency === 'USD' ? (plan.display_price_usd || plan.display_price) : plan.display_price;
+        let displayPriceHTML = plan.display_price;
+        if (activeCurrency === 'USD') {
+          const currentUsd = plan.display_price_usd || (plan.name === 'Starter' ? '$49' : plan.name === 'Signature' ? '$99' : '$149');
+          const prevUsd = USD_PREV_PRICES[plan.slug] || (plan.name === 'Starter' ? '$149' : plan.name === 'Signature' ? '$199' : '$349');
+          displayPriceHTML = `<span style="text-decoration:line-through; color:var(--text-muted); font-size:0.62em; font-weight:600; margin-right:6px;">${prevUsd}</span>${currentUsd}`;
+        }
         return `
         <div class="pricing-card ${plan.is_popular ? 'pricing-popular' : ''}">
           ${plan.is_popular ? '<div class="pricing-popular-badge">Most Popular</div>' : ''}
           <div class="pricing-plan-name">${plan.name}</div>
           <div class="pricing-tagline">${plan.tagline || ''}</div>
           <div class="pricing-price">
-            <span class="pricing-amount">${displayPrice}</span>
+            <span class="pricing-amount">${displayPriceHTML}</span>
             <span class="pricing-period">/month</span>
           </div>
           <div class="pricing-divider"></div>
@@ -517,9 +523,9 @@
 
     function renderFallback() {
       const fallback = [
-        { id: 1, name: 'Starter', slug: 'starter', display_price: '₹1,499', display_price_usd: '$149', tagline: 'Perfect to begin your health journey', is_popular: false, features: { video_consultations: '2/month', whatsapp_support: '9am–7pm, next-day reply', plan_revisions: '2/month', lab_report: true, travel_plan: false, fasting_plan: false, recipe_library: 'Core (30 recipes)', education_modules: true, family_meal_plan: false } },
-        { id: 2, name: 'Signature', slug: 'signature', display_price: '₹1,999', display_price_usd: '$199', tagline: 'Our most popular — weekly guidance & full access', is_popular: true, features: { video_consultations: '4/month (weekly)', whatsapp_support: '24-hour', plan_revisions: '4/month', lab_report: true, travel_plan: true, fasting_plan: true, recipe_library: 'Full (100+ recipes)', education_modules: true, family_meal_plan: false } },
-        { id: 3, name: 'Complete Care', slug: 'complete-care', display_price: '₹3,499', display_price_usd: '$349', tagline: 'Premium care with priority access & family plan', is_popular: false, features: { video_consultations: '4/month + on-demand calls', whatsapp_support: 'Priority, under 4hr reply', plan_revisions: 'Unlimited', lab_report: true, travel_plan: true, fasting_plan: true, recipe_library: 'Full (100+ recipes)', education_modules: true, family_meal_plan: '1 included' } }
+        { id: 1, name: 'Starter', slug: 'starter', display_price: '₹1,499', display_price_usd: '$49', tagline: 'Perfect to begin your health journey', is_popular: false, features: { video_consultations: '2/month', whatsapp_support: '9am–7pm, next-day reply', plan_revisions: '2/month', lab_report: true, travel_plan: false, fasting_plan: false, recipe_library: 'Core (30 recipes)', education_modules: true, family_meal_plan: false } },
+        { id: 2, name: 'Signature', slug: 'signature', display_price: '₹1,999', display_price_usd: '$99', tagline: 'Our most popular — weekly guidance & full access', is_popular: true, features: { video_consultations: '4/month (weekly)', whatsapp_support: '24-hour', plan_revisions: '4/month', lab_report: true, travel_plan: true, fasting_plan: true, recipe_library: 'Full (100+ recipes)', education_modules: true, family_meal_plan: false } },
+        { id: 3, name: 'Complete Care', slug: 'complete-care', display_price: '₹3,499', display_price_usd: '$149', tagline: 'Premium care with priority access & family plan', is_popular: false, features: { video_consultations: '4/month + on-demand calls', whatsapp_support: 'Priority, under 4hr reply', plan_revisions: 'Unlimited', lab_report: true, travel_plan: true, fasting_plan: true, recipe_library: 'Full (100+ recipes)', education_modules: true, family_meal_plan: '1 included' } }
       ];
       loadedPlans = fallback;
       renderPricingCards(fallback);
