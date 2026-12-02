@@ -48,6 +48,7 @@ app.use(['/portal', '/admin'], (req, res, next) => {
 });
 
 // ── Static File Serving ──────────────────────────────────────────
+app.get('/pricing.html', (req, res) => res.redirect(301, '/#pricing'));
 app.use('/', express.static(path.join(__dirname, '..', 'frontend')));
 app.use('/portal', express.static(path.join(__dirname, '..', 'client-portal')));
 app.use('/admin', express.static(path.join(__dirname, '..', 'admin-panel')));

@@ -52,7 +52,7 @@ router.get('/', async (req, res) => {
     const { all } = req.query;
     let query = 'SELECT id, name, slug, price_monthly, display_price, price_monthly_usd, display_price_usd, tagline, features, is_popular, sort_order FROM subscription_plans WHERE is_active = true';
     if (!all) {
-      query += " AND slug NOT IN ('diwali-glow-reset', 'barter')";
+      query += " AND slug IN ('starter', 'signature', 'complete-care')";
     }
     query += ' ORDER BY sort_order ASC';
     const result = await db.query(query);
