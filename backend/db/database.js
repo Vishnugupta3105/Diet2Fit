@@ -177,9 +177,9 @@ const initializeDB = async () => {
 
     // Backfill & sync USD prices for existing plans in production
     try {
-      await pool.query("UPDATE subscription_plans SET price_monthly_usd = 4900, display_price_usd = '$49' WHERE slug = 'starter' AND (price_monthly_usd IS NULL OR price_monthly_usd = 14900)");
-      await pool.query("UPDATE subscription_plans SET price_monthly_usd = 9900, display_price_usd = '$99' WHERE slug = 'signature' AND (price_monthly_usd IS NULL OR price_monthly_usd = 19900)");
-      await pool.query("UPDATE subscription_plans SET price_monthly_usd = 14900, display_price_usd = '$149' WHERE slug = 'complete-care' AND (price_monthly_usd IS NULL OR price_monthly_usd = 34900)");
+      await pool.query("UPDATE subscription_plans SET price_monthly_usd = 2900, display_price_usd = '$29' WHERE slug = 'starter' AND (price_monthly_usd IS NULL OR price_monthly_usd IN (14900, 4900))");
+      await pool.query("UPDATE subscription_plans SET price_monthly_usd = 4900, display_price_usd = '$49' WHERE slug = 'signature' AND (price_monthly_usd IS NULL OR price_monthly_usd IN (19900, 9900))");
+      await pool.query("UPDATE subscription_plans SET price_monthly_usd = 7900, display_price_usd = '$79' WHERE slug = 'complete-care' AND (price_monthly_usd IS NULL OR price_monthly_usd IN (34900, 14900))");
     } catch(e) { console.error('Error backfilling USD prices:', e); }
 
     // Seed or sync Diwali Glow Reset in subscription_plans
@@ -304,8 +304,8 @@ const initializeDB = async () => {
           slug: 'starter',
           price_monthly: 149900,
           display_price: '₹1,499',
-          price_monthly_usd: 4900,
-          display_price_usd: '$49',
+          price_monthly_usd: 2900,
+          display_price_usd: '$29',
           tagline: 'Perfect to begin your health journey',
           is_popular: false,
           sort_order: 1,
@@ -326,8 +326,8 @@ const initializeDB = async () => {
           slug: 'signature',
           price_monthly: 199900,
           display_price: '₹1,999',
-          price_monthly_usd: 9900,
-          display_price_usd: '$99',
+          price_monthly_usd: 4900,
+          display_price_usd: '$49',
           tagline: 'Our most popular — weekly guidance & full access',
           is_popular: true,
           sort_order: 2,
@@ -348,8 +348,8 @@ const initializeDB = async () => {
           slug: 'complete-care',
           price_monthly: 349900,
           display_price: '₹3,499',
-          price_monthly_usd: 14900,
-          display_price_usd: '$149',
+          price_monthly_usd: 7900,
+          display_price_usd: '$79',
           tagline: 'Premium care with priority access & family plan',
           is_popular: false,
           sort_order: 3,

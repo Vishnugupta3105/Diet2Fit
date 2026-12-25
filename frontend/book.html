@@ -449,10 +449,58 @@
       </div>
 
     </div>
+
+    <!-- Geo-Aware Monthly Plans Preview -->
+    <section id="bookPlansPreview" style="max-width: 760px; margin: 28px auto 0 auto; background: white; border: 1px solid var(--border); border-radius: 20px; padding: 24px 28px; box-shadow: 0 8px 30px rgba(0,0,0,0.04);">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+        <div>
+          <div style="font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.8px; color:var(--accent);">Transparent Pricing</div>
+          <h2 style="font-family:'Playfair Display',serif; font-size:1.35rem; color:var(--primary); margin:2px 0 0;">Monthly Coaching Plans (After Your Free Consultation)</h2>
+        </div>
+        <a id="bookViewPlansLink" href="/#pricing" style="font-size:0.88rem; font-weight:600; color:var(--primary); text-decoration:none;">Compare Full Features →</a>
+      </div>
+      <div id="bookPlansGrid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:12px;"></div>
+    </section>
   </main>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/intlTelInput.min.js"></script>
   <script src="js/main.js"></script>
+  <script>
+    (function renderBookPlansPreview() {
+      function updatePreview() {
+        const grid = document.getElementById('bookPlansGrid');
+        const link = document.getElementById('bookViewPlansLink');
+        if (!grid || typeof BeyondKilos === 'undefined') return;
+        const isIntl = BeyondKilos.isInternational();
+        if (link) link.href = isIntl ? '/nri-dietitian/#pricing-plans' : '/#pricing';
+        const cards = isIntl ? [
+          { name: 'Starter', prev: '$79', price: '$29', sub: '2 video calls/mo • Lab review' },
+          { name: 'Signature', prev: '$129', price: '$49', sub: '4 weekly calls • 24h WhatsApp', popular: true },
+          { name: 'Complete Care', prev: '$199', price: '$79', sub: 'Weekly + on-demand • 1 family plan' }
+        ] : [
+          { name: 'Starter', prev: '', price: '₹1,499', sub: '2 video calls/mo • Lab review' },
+          { name: 'Signature', prev: '', price: '₹1,999', sub: '4 weekly calls • 24h WhatsApp', popular: true },
+          { name: 'Complete Care', prev: '', price: '₹3,499', sub: 'Weekly + on-demand • 1 family plan' }
+        ];
+        grid.innerHTML = cards.map(c => `
+          <div style="padding:14px 16px; border-radius:14px; border:${c.popular ? '2px solid var(--primary)' : '1px solid var(--border)'}; background:${c.popular ? 'rgba(6,78,59,0.03)' : '#fafafa'};">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <strong style="font-size:0.95rem; color:var(--text-primary);">${c.name}</strong>
+              ${c.popular ? '<span style="font-size:0.65rem; font-weight:700; background:var(--primary); color:#fff; padding:2px 8px; border-radius:999px;">POPULAR</span>' : ''}
+            </div>
+            <div style="font-size:1.35rem; font-weight:800; color:var(--primary); margin-bottom:4px;">
+              ${c.prev ? `<span style="text-decoration:line-through; color:var(--text-muted); font-size:0.85rem; font-weight:600; margin-right:6px;">${c.prev}</span>` : ''}${c.price}<span style="font-size:0.78rem; font-weight:500; color:var(--text-secondary);"> / mo</span>
+            </div>
+            <div style="font-size:0.78rem; color:var(--text-secondary); line-height:1.4;">${c.sub}</div>
+          </div>
+        `).join('');
+      }
+      updatePreview();
+      if (typeof BeyondKilos !== 'undefined' && BeyondKilos.detectCountry) {
+        BeyondKilos.detectCountry().then(updatePreview);
+      }
+    })();
+  </script>
   <script>
     // Initialize Phone Input
     const phoneInput = document.querySelector("#clientPhone");

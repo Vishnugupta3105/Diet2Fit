@@ -1007,12 +1007,12 @@
         }
       }
 
-      const USD_PREV_PRICES = { starter: '$149', signature: '$199', 'complete-care': '$349' };
+      const USD_PREV_PRICES = { starter: '$79', signature: '$129', 'complete-care': '$199' };
       container.innerHTML = plans.map(plan => {
         let displayPriceHTML = plan.display_price;
         if (isIntl) {
-          const currentUsd = plan.display_price_usd || (plan.name === 'Starter' ? '$49' : plan.name === 'Signature' ? '$99' : '$149');
-          const prevUsd = USD_PREV_PRICES[plan.slug] || (plan.name === 'Starter' ? '$149' : plan.name === 'Signature' ? '$199' : '$349');
+          const currentUsd = plan.display_price_usd || (plan.name === 'Starter' ? '$29' : plan.name === 'Signature' ? '$49' : '$79');
+          const prevUsd = USD_PREV_PRICES[plan.slug] || (plan.name === 'Starter' ? '$79' : plan.name === 'Signature' ? '$129' : '$199');
           displayPriceHTML = `<span style="text-decoration:line-through; color:var(--text-muted); font-size:0.62em; font-weight:600; margin-right:6px;">${prevUsd}</span>${currentUsd}`;
         }
 
@@ -1057,9 +1057,9 @@
     function renderFallbackPlans() {
       const isIntl = BeyondKilos.isInternational();
       const fallback = [
-        { id: 1, name: 'Starter', slug: 'starter', display_price: isIntl ? '$49' : '₹1,499', display_price_usd: '$49', tagline: 'Perfect to begin your health journey', is_popular: false, features: { video_consultations: '2/month', whatsapp_support: '9am–7pm, next-day reply', plan_revisions: '2/month', lab_report: true, travel_plan: false, fasting_plan: false, recipe_library: 'Core (30 recipes)', education_modules: true, family_meal_plan: false } },
-        { id: 2, name: 'Signature', slug: 'signature', display_price: isIntl ? '$99' : '₹1,999', display_price_usd: '$99', tagline: 'Our most popular — weekly guidance & full access', is_popular: true, features: { video_consultations: '4/month (weekly)', whatsapp_support: '24-hour', plan_revisions: '4/month', lab_report: true, travel_plan: true, fasting_plan: true, recipe_library: 'Full (100+ recipes)', education_modules: true, family_meal_plan: false } },
-        { id: 3, name: 'Complete Care', slug: 'complete-care', display_price: isIntl ? '$149' : '₹3,499', display_price_usd: '$149', tagline: 'Premium care with priority access & family plan', is_popular: false, features: { video_consultations: '4/month + on-demand calls', whatsapp_support: 'Priority, under 4hr reply', plan_revisions: 'Unlimited', lab_report: true, travel_plan: true, fasting_plan: true, recipe_library: 'Full (100+ recipes)', education_modules: true, family_meal_plan: '1 included' } }
+        { id: 1, name: 'Starter', slug: 'starter', display_price: isIntl ? '$29' : '₹1,499', display_price_usd: '$29', tagline: 'Perfect to begin your health journey', is_popular: false, features: { video_consultations: '2/month', whatsapp_support: '9am–7pm, next-day reply', plan_revisions: '2/month', lab_report: true, travel_plan: false, fasting_plan: false, recipe_library: 'Core (30 recipes)', education_modules: true, family_meal_plan: false } },
+        { id: 2, name: 'Signature', slug: 'signature', display_price: isIntl ? '$49' : '₹1,999', display_price_usd: '$49', tagline: 'Our most popular — weekly guidance & full access', is_popular: true, features: { video_consultations: '4/month (weekly)', whatsapp_support: '24-hour', plan_revisions: '4/month', lab_report: true, travel_plan: true, fasting_plan: true, recipe_library: 'Full (100+ recipes)', education_modules: true, family_meal_plan: false } },
+        { id: 3, name: 'Complete Care', slug: 'complete-care', display_price: isIntl ? '$79' : '₹3,499', display_price_usd: '$79', tagline: 'Premium care with priority access & family plan', is_popular: false, features: { video_consultations: '4/month + on-demand calls', whatsapp_support: 'Priority, under 4hr reply', plan_revisions: 'Unlimited', lab_report: true, travel_plan: true, fasting_plan: true, recipe_library: 'Full (100+ recipes)', education_modules: true, family_meal_plan: '1 included' } }
       ];
       renderPricingCards(fallback);
     }
